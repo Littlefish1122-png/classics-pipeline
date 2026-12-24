@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  selfcheck:
+    name: self-check (py${{ matrix.python }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 克隆四个被编排的技能
+        shell: bash
+        run: |
+          mkdir -p .ci-skills
+          for r in classics-fulltext-fetch classics-ocr-proofread cjk-proofread cjk-token-saver; do
+            git clone --depth 1 "https://github.com/Littlefish1122-png/$r" ".ci-skills/$r"
+          done
+
+      - name: 安装归正依赖
+        run: python -m pip install --quiet opencc-python-reimplemented zhconv
+
+      - name: 自检（51-52 项）
+        run: python scripts/self_check.py --skills-dir .ci-skills
+
+  package:
+    name: validate package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验 frontmatter / 目录 / 文档
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          root = Path('.')
+          md = (root / 'SKILL.md').read_text(encoding='utf-8')
+          assert md.startswith('---')
+          fm = re.match(r'^---\n(.*?)\n---', md, re.S).group(1)
+          for k in ('name:', 'description:', 'agent_created: true'):
+              assert k in fm, k
+          for d in ('scripts', 'tests', 'docs'):
+              assert (root / d).is_dir(), d
+          for f in ('README.md', 'LICENSE', 'scripts/pipeline.py', 'scripts/self_check.py',
+                    'tests/fixtures/sample_raw.txt', 'docs/index.html'):
+              assert (root / f).is_file(), f
+          print('package structure OK')
+          PY

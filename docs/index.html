@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古籍电子化流水线报告 · 五行大义.txt</title>
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--ink:#1f2328;--muted:#6b6f76;--line:#e3dfd5;--accent:#8a5a2b;--ok:#1a7f37;--warn:#9a6700;--fail:#cf222e;--soft:#f3efe6}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif SC","Songti SC","STSong","Microsoft YaHei",serif;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1{font-size:26px;margin:0;letter-spacing:1px}
+.meta{color:var(--muted);font-size:13px;font-family:ui-monospace,Consolas,monospace}
+.verdict{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:700;font-size:14px;border:1px solid currentColor}
+.v-pass{color:var(--ok);background:#e8f5ec}.v-warn{color:var(--warn);background:#fff4d6}.v-fail{color:var(--fail);background:#ffe9e9}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kv{font-size:19px;font-weight:700;word-break:break-word}
+.kl{font-size:12px;color:var(--muted);margin-top:2px}
+h2{font-size:18px;margin:30px 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+.flow{display:flex;align-items:stretch;gap:8px;overflow-x:auto;padding:6px 2px 12px}
+.step{flex:1 0 150px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:10px;padding:10px 12px;min-width:150px}
+.s-ok{border-top-color:var(--ok)}.s-skip{border-top-color:#a0a4ab}.s-fail{border-top-color:var(--fail);background:#fff5f5}
+.step-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--soft);align-items:center;justify-content:center;font-weight:700}
+.badge{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.s-ok .badge{color:var(--ok);background:#e8f5ec}.s-fail .badge{color:var(--fail);background:#ffe9e9}
+.step-title{font-weight:700;font-size:13.5px;margin:7px 0 2px;line-height:1.4}
+.skill{font-size:11px;color:var(--accent);font-family:ui-monospace,Consolas,monospace}
+.kvs{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:7px;font-size:11.5px;color:var(--muted)}
+.ms{font-size:10.5px;color:#9aa0a6;margin-top:5px;text-align:right;font-family:ui-monospace,monospace}
+.arrow{align-self:center;color:var(--accent);font-size:20px;flex:0 0 auto}
+table{width:100%;border-collapse:collapse;background:var(--card);font-size:12.5px;border:1px solid var(--line)}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700;white-space:nowrap}
+td.mono{font-family:ui-monospace,Consolas,monospace}
+.tag{padding:1px 7px;border-radius:999px;font-size:11px;white-space:nowrap}
+.tag-fix,.tag-error{background:#ffe9e9;color:var(--fail)}
+.tag-review,.tag-info{background:#fff4d6;color:var(--warn)}
+.tag-flag{background:#eef1f5;color:#475569}
+.muted{color:var(--muted);font-size:13px}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin-bottom:10px}
+.detail h3{font-size:14px;margin:4px 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.detail h3 small{font-weight:400;color:var(--muted);font-size:11px;font-family:ui-monospace,monospace}
+.dn{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--soft);align-items:center;justify-content:center;font-size:11px}
+.detail p{margin:4px 0;font-size:12.5px}
+.detail ul{margin:4px 0 4px 18px;padding:0;font-size:12.5px;color:var(--muted)}
+code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:11.5px;font-family:ui-monospace,Consolas,monospace}
+footer{margin-top:26px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:760px){.flow{flex-direction:column}.arrow{transform:rotate(90deg);text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <h1>古籍电子化流水线报告</h1>
+    <div class="meta">输入：五行大义.txt · 共 80,362 字 · 生成于 2026-12-23 11:33:56</div>
+  </div>
+  <div><span class="verdict v-pass">通过（PASS）</span></div>
+</header>
+
+<div class="kpis"><div class="kpi"><div class="kv">80,361</div><div class="kl">最终字数</div></div><div class="kpi"><div class="kv">2（fix 2 / review 0 / flag 0）</div><div class="kl">OCR 命中</div></div><div class="kpi"><div class="kv">3（error 0 / warn 0 / info 3）</div><div class="kl">校对问题</div></div><div class="kpi"><div class="kv">PASS</div><div class="kl">质量体检</div></div><div class="kpi"><div class="kv">3.79%</div><div class="kl">压缩字符省幅</div></div><div class="kpi"><div class="kv">是</div><div class="kl">无损还原</div></div></div>
+
+<h2>一、全流程</h2>
+<p class="muted">取源 → 清理 → 归正（可选）→ OCR 讹字后校 → 现代出版级校对 → 体检 → 压缩。每个阶段调用一个独立技能脚本，产物全部留档。</p>
+<div class="flow"><div class="step s-skip" data-step="1"><div class="step-top"><span class="num">1</span><span class="badge">跳过</span></div><div class="step-title">取源（本地文本）</div><div class="skill">—</div><div class="kvs"></div><div class="ms">0 ms</div></div><div class="arrow">→</div><div class="step s-ok" data-step="2"><div class="step-top"><span class="num">2</span><span class="badge">完成</span></div><div class="step-title">清理（去标签/还原转义/折叠空行）</div><div class="skill">classics-fulltext-fetch</div><div class="kvs"><span><b>chars</b> 80361</span><span><b>changed_total</b> 1</span></div><div class="ms">455 ms</div></div><div class="arrow">→</div><div class="step s-ok" data-step="3"><div class="step-top"><span class="num">3</span><span class="badge">完成</span></div><div class="step-title">繁简与异体归正（保护「乾」）</div><div class="skill">classics-fulltext-fetch</div><div class="kvs"><span><b>chars</b> 80361</span></div><div class="ms">701 ms</div></div><div class="arrow">→</div><div class="step s-ok" data-step="4"><div class="step-top"><span class="num">4</span><span class="badge">完成</span></div><div class="step-title">古籍 OCR 讹字后校</div><div class="skill">classics-ocr-proofread</div><div class="kvs"><span><b>total</b> 2</span><span><b>fix</b> 2</span><span><b>review</b> 0</span><span><b>flag</b> 0</span></div><div class="ms">1037 ms</div></div><div class="arrow">→</div><div class="step s-ok" data-step="5"><div class="step-top"><span class="num">5</span><span class="badge">完成</span></div><div class="step-title">现代出版级校对（标点/数字/错别字/异形词/语病）</div><div class="skill">cjk-proofread</div><div class="kvs"><span><b>total</b> 3</span><span><b>error</b> 0</span><span><b>warn</b> 0</span><span><b>info</b> 3</span></div><div class="ms">559 ms</div></div><div class="arrow">→</div><div class="step s-ok" data-step="6"><div class="step-top"><span class="num">6</span><span class="badge">完成</span></div><div class="step-title">交付前质量体检</div><div class="skill">classics-fulltext-fetch</div><div class="kvs"><span><b>chars</b> 80361</span><span><b>verdict</b> PASS</span></div><div class="ms">490 ms</div></div><div class="arrow">→</div><div class="step s-ok" data-step="7"><div class="step-top"><span class="num">7</span><span class="badge">完成</span></div><div class="step-title">转 LLM 用 token 压缩（可逆）</div><div class="skill">cjk-token-saver</div><div class="kvs"><span><b>char_ratio_pct</b> 3.79%</span><span><b>lossless</b> 是</span></div><div class="ms">1147 ms</div></div></div>
+
+<h2>二、OCR 讹字后校命中（前 30 条）</h2>
+<table><thead><tr><th>位置</th><th>动作</th><th>规则</th><th>原文 → 替换/候选</th><th>说明</th></tr></thead><tbody><tr><td>77:1283</td><td><span class="tag tag-fix">fix</span></td><td class="mono">SYS-006</td><td class="mono">甲巳 → 甲己</td><td>「甲巳」「甲已」当作「甲己」（甲己合土 / 甲己之年）</td></tr><tr><td>77:1318</td><td><span class="tag tag-fix">fix</span></td><td class="mono">SYS-006</td><td class="mono">甲巳 → 甲己</td><td>「甲巳」「甲已」当作「甲己」（甲己合土 / 甲己之年）</td></tr></tbody></table>
+
+<h2>三、现代出版级校对问题（前 30 条）</h2>
+<table><thead><tr><th>位置</th><th>级别</th><th>类别</th><th>命中</th><th>说明</th><th>能否自动修</th></tr></thead><tbody><tr><td>201:3142</td><td><span class="tag tag-info">info</span></td><td>异形词</td><td class="mono">光采</td><td>“光采”为异形词，推荐词形为“光彩”（第一批异形词整理表）</td><td>仅提示</td></tr><tr><td>219:341</td><td><span class="tag tag-info">info</span></td><td>异形词</td><td class="mono">差迟</td><td>“差迟”为异形词，推荐词形为“差池”（第一批异形词整理表）</td><td>仅提示</td></tr><tr><td>219:4308</td><td><span class="tag tag-info">info</span></td><td>异形词</td><td class="mono">赐与</td><td>“赐与”为异形词，推荐词形为“赐予”（第一批异形词整理表）</td><td>仅提示</td></tr></tbody></table>
+
+<h2>四、阶段明细</h2>
+<div class="detail"><h3><span class="dn">1</span>取源（本地文本） <small>— · skipped · 0 ms</small></h3><ul><li>输入为本地文本，跳过抓取阶段。</li></ul></div><div class="detail"><h3><span class="dn">2</span>清理（去标签/还原转义/折叠空行） <small>classics-fulltext-fetch · ok · 455 ms</small></h3><p>产物：<code>01_clean.txt</code> <code>01_clean.json</code> </p></div><div class="detail"><h3><span class="dn">3</span>繁简与异体归正（保护「乾」） <small>classics-fulltext-fetch · ok · 701 ms</small></h3><p>产物：<code>02_normalized.txt</code> <code>02_normalize.json</code> </p></div><div class="detail"><h3><span class="dn">4</span>古籍 OCR 讹字后校 <small>classics-ocr-proofread · ok · 1037 ms</small></h3><p>产物：<code>03_ocr_scan.json</code> <code>03_ocr_fixed.txt</code> <code>03_ocr_fix.json</code> </p><ul><li>只用 fix 规则改字；review/flag 原样保留，等待人工据上下文或对校本判定。</li></ul></div><div class="detail"><h3><span class="dn">5</span>现代出版级校对（标点/数字/错别字/异形词/语病） <small>cjk-proofread · ok · 559 ms</small></h3><p>产物：<code>04_proofread.json</code> <code>04_proofread_fixed.txt</code> </p><ul><li>只做提示的类别（异形词/直引号/行首标点/语病）不会自动改。</li><li>已按 --fix-proofread 应用可确定性自动修订的项，请复核 diff。</li></ul></div><div class="detail"><h3><span class="dn">6</span>交付前质量体检 <small>classics-fulltext-fetch · ok · 490 ms</small></h3><p>产物：<code>05_audit.json</code> </p><ul><li>INFO siku_code: 四库全书电子版字形码，无对照表则保留</li></ul></div><div class="detail"><h3><span class="dn">7</span>转 LLM 用 token 压缩（可逆） <small>cjk-token-saver · ok · 1147 ms</small></h3><p>产物：<code>06_compressed.txt</code> <code>06_restored.txt</code> <code>06_saver.json</code> </p><ul><li>char_ratio 是字符级省幅，不是 token 比；token 收益须用目标模型 tokenizer 复核。</li><li>压缩稿用于喂给 LLM 省上下文，推理任务慎用；需要原文时用 decompress 还原。</li></ul></div>
+
+<footer>
+口径说明：OCR 的 fix 为确定性改字，review/flag 只标不改；校对只对可自动修复项出修订稿（默认关闭，需 --fix-proofread）；
+压缩 char_ratio 是字符级省幅、不是 token 比，且已做逐字节还原校验；体检 verdict 来自 classics-text-audit 指标阈值。
+本报告由 classics-pipeline 自动生成，不替代人工终审。
+</footer>
+</div>
+</body>
+</html>
